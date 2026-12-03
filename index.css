@@ -1,26 +1,253 @@
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Body Design */
 body {
-  margin: 0;
-  padding: 2rem;
-  background: #f1f5f9;
-  color: #0f172a;
-  font-family: system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #07111f,
+        #142b4a,
+        #07111f
+    );
 }
 
-.card {
-  max-width: 36rem;
-  margin: 2rem auto;
-  padding: 1.5rem;
-  background: #ffffff;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+/* Main Container */
+.container {
+    width: 100%;
+    max-width: 850px;
+    padding: 55px 60px;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+
+    position: relative;
+    overflow: hidden;
 }
 
-.card h1 {
-  margin: 0 0 0.75rem;
-  color: #047857;
+/* Decorative Glow */
+.container::before {
+    content: "";
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    background: #00d4ff;
+    filter: blur(120px);
+    opacity: 0.25;
+
+    top: -100px;
+    right: -70px;
 }
 
-.card p {
-  margin: 0;
-  line-height: 1.5;
+/* Top Gradient Line */
+.top-line {
+    width: 90px;
+    height: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #00d4ff,
+        #7b61ff
+    );
+
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+/* University Header */
+.university {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.university h1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.university p {
+    color: #00d4ff;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* Assignment Section */
+.assignment {
+    text-align: center;
+}
+
+.assignment-label {
+    color: #00d4ff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.assignment h2 {
+    font-size: 42px;
+    font-weight: 800;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #00d4ff
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #b8c7dc;
+    font-size: 18px;
+    margin-bottom: 45px;
+}
+
+/* Student Information Box */
+.details {
+    background: rgba(255, 255, 255, 0.06);
+
+    border-radius: 15px;
+    padding: 30px;
+
+    border-left: 4px solid #00d4ff;
+}
+
+/* Individual Information Rows */
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    padding: 16px 5px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+/* Labels */
+.label {
+    color: #8faac9;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* Values */
+.value {
+    color: #ffffff;
+    font-weight: 600;
+    text-align: right;
+    font-size: 15px;
+}
+
+.faculty {
+    color: #00d4ff;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.footer h3 {
+    color: #00d4ff;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: #8faac9;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* Hover Effect */
+.detail-row:hover .value {
+    color: #00d4ff;
+    transition: 0.3s;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+
+    .container {
+        padding: 35px 20px;
+    }
+
+    .university h1 {
+        font-size: 23px;
+    }
+
+    .university p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .assignment h2 {
+        font-size: 30px;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .value {
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Print Settings */
+@media print {
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .container {
+        background: #142b4a;
+        box-shadow: none;
+        max-width: 100%;
+        min-height: 95vh;
+        border-radius: 0;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
 }
